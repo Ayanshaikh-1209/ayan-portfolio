@@ -1,11 +1,7 @@
 import { ArrowUpRight, Code2, MapPin } from "lucide-react";
 import { PERSONAL, SOCIALS } from "../config";
-import { useMotion } from "../context/MotionContext";
-import AICore from "./AICore";
 
 export const Hero = () => {
-  const { enabled: motionEnabled } = useMotion();
-
   return (
     <section className="editorial-hero" id="home">
       <div className="hero-container">
@@ -84,7 +80,7 @@ export const Hero = () => {
                 role="img"
                 aria-label="Animated AI energy core"
               >
-                <AICore reducedMotion={!motionEnabled} />
+
               </div>
             </div>
           </div>
