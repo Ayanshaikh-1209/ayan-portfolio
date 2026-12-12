@@ -70,20 +70,7 @@ export const Hero = () => {
             </div>
           </div>
 
-          {/* Right Column: Animated AI Core */}
-          <div className="hero-portrait-column">
-            <div
-              className={`hero-portrait-wrapper ${motionEnabled ? "motion-ready" : "motion-reduced"}`}
-            >
-              <div
-                className="hero-portrait-frame hero-ai-core-frame"
-                role="img"
-                aria-label="Animated AI energy core"
-              >
 
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
