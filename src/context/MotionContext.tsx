@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, ReactNode, useEffect } from "react";
 
-const STORAGE_KEY = "as_portfolio_swarm_motion";
+const STORAGE_KEY = "as_portfolio_motion";
 
 type MotionContextType = {
   enabled: boolean;
@@ -23,8 +23,11 @@ export const MotionProvider = ({ children }: { children: ReactNode }) => {
       // Ignore localStorage access restrictions if any
     }
 
-    // 2. Default to true so the signature Swarm feature is active out-of-the-box
-    return true;
+    try {
+      return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      return true;
+    }
   };
 
   const [enabled, setEnabled] = useState<boolean>(getInitialPreference);

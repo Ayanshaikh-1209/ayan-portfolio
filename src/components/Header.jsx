@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Menu, X, Activity } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { SOCIALS } from "../config";
-import { useMotion } from "../context/MotionContext";
 
 const navItems = [
   { label: "About", href: "#about" },
@@ -14,7 +13,6 @@ const navItems = [
 export const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { enabled, toggle } = useMotion();
 
   // Handle scroll state for navbar border/elevation
   useEffect(() => {
@@ -70,22 +68,6 @@ export const Header = () => {
 
         {/* Header Right Actions */}
         <div className="header-actions">
-          {/* Unified Swarm Motion Toggle */}
-          <button
-            type="button"
-            onClick={toggle}
-            className={`motion-toggle-btn ${enabled ? "active" : "disabled"}`}
-            aria-pressed={enabled}
-            title={enabled ? "Turn Swarmline OFF" : "Turn Swarmline ON"}
-            aria-label={enabled ? "Turn Swarmline OFF" : "Turn Swarmline ON"}
-          >
-            <span className="motion-indicator" aria-hidden="true" />
-            <Activity size={14} className="motion-icon" aria-hidden="true" />
-            <span className="motion-text">
-              SWARM <strong>{enabled ? "ON" : "OFF"}</strong>
-            </span>
-          </button>
-
           {/* Verified GitHub Link */}
           <a
             href={SOCIALS.github}
@@ -152,16 +134,6 @@ export const Header = () => {
         </nav>
 
         <div className="drawer-footer">
-          <button
-            type="button"
-            onClick={toggle}
-            className={`drawer-motion-btn ${enabled ? "active" : "disabled"}`}
-            aria-pressed={enabled}
-          >
-            <span className="motion-indicator" aria-hidden="true" />
-            <span>Swarm Effect: {enabled ? "ON" : "OFF"}</span>
-          </button>
-
           <a
             href={SOCIALS.github}
             target="_blank"

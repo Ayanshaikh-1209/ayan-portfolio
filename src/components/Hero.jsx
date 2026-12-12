@@ -1,6 +1,7 @@
 import { ArrowUpRight, Code2, MapPin } from "lucide-react";
 import { PERSONAL, SOCIALS } from "../config";
 import { useMotion } from "../context/MotionContext";
+import AICore from "./AICore";
 
 export const Hero = () => {
   const { enabled: motionEnabled } = useMotion();
@@ -73,19 +74,17 @@ export const Hero = () => {
             </div>
           </div>
 
-          {/* Right Column: Professional Portrait */}
+          {/* Right Column: Animated AI Core */}
           <div className="hero-portrait-column">
             <div
               className={`hero-portrait-wrapper ${motionEnabled ? "motion-ready" : "motion-reduced"}`}
             >
-              <div className="hero-portrait-frame">
-                <img
-                  src="/images/ayan-profile.png"
-                  alt={`${PERSONAL.name} - ${PERSONAL.profession}`}
-                  className="hero-portrait-img"
-                  loading="eager"
-                  decoding="async"
-                />
+              <div
+                className="hero-portrait-frame hero-ai-core-frame"
+                role="img"
+                aria-label="Animated AI energy core"
+              >
+                <AICore reducedMotion={!motionEnabled} />
               </div>
             </div>
           </div>
